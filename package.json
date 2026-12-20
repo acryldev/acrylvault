@@ -1,0 +1,71 @@
+{
+  "name": "acrylvault",
+  "version": "0.1.0",
+  "description": "acrylvault: your passwords and keys, yours alone. All-in-one secrets server and secrets broker for agents, with a Bitwarden-compatible vault, web client, MCP server and desktop app.",
+  "license": "MIT",
+  "author": "WebBoxes s.r.o.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acryldev/acrylvault.git"
+  },
+  "homepage": "https://acryl.dev/acrylvault",
+  "bugs": {
+    "url": "https://github.com/acryldev/acrylvault/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vault": {
+      "types": "./dist/vault/index.d.ts",
+      "import": "./dist/vault/index.js"
+    },
+    "./broker": {
+      "types": "./dist/broker/node.d.ts",
+      "import": "./dist/broker/node.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "import": "./dist/mcp.js"
+    }
+  },
+  "bin": {
+    "acrylvault": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && vite build --config vite.web.config.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:agent-prompt": "node scripts/verify-agent-prompt.mjs",
+    "check": "node scripts/verify-agent-prompt.mjs && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@serenity-kit/opaque": "^1.1.0",
+    "acrylmicrovmts": "0.2.4",
+    "canonicalize": "^2.0.0",
+    "libsodium-wrappers-sumo": "^0.8.4",
+    "ws": "^8.23.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.7.0",
+    "vite": "^5.4.21"
+  }
+}

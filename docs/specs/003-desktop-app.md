@@ -1,7 +1,7 @@
 # Spec 003: acrylvault desktop app (macOS, Windows, Linux)
 
 Date: 2026-12-20. Owner request: a person without a server downloads one installer, opens the app,
-chooses a master password, and has a working ACRYL Vault and broker on their own computer. The app
+chooses a master password, and has a working acrylvault and broker on their own computer. The app
 is built on the ACRYL Blends desktop frame and packed with `acrylblends pack`, not as a new shell.
 Additions the same day: everything (vault, broker, zero-knowledge crypto and microVM isolation
 where the host allows it) comes inside the one installer; no Node, npm, terminal, ports,
@@ -9,9 +9,9 @@ certificates or flags for the user; an AI agent can install and connect itself f
 and a machine-readable install guide; the same prompt with a Copy button appears in the README,
 docs, the site and the web client's Agents page.
 
-## Moved from acrylmicrovmts@1b1f6a9 (2026-12-21)
+## Moved from acrylvault@1b1f6a9 (2026-12-21)
 
-Owner split: acrylvault is its own public repository (acryldev/acrylvault, npm acrylvault) for the all-in-one secrets server and secrets broker for agents: vault server, broker, web client, MCP, desktop app, install docs and prompt. acrylmicrovmts stays the TypeScript secure microVM project and is used here as a normal npm dependency (`acrylmicrovmts@0.2.4`) for shared crypto/OPAQUE/audit primitives. Git history before the split is in acryldev/acrylmicrovmts; this repository starts with the moved spec and code. Desktop releases come from acryldev/acrylvault v0.1.0 with installers named acrylvault-<os>-<arch>.<ext>; app, window, tray, web client and screens say acrylvault. AI agent access stays off by default. Old acrylmicrovmts v0.1.2 desktop release is superseded after acrylvault v0.1.0 is green; acrylblends/11-acryl-vault is archived.
+Owner split: acrylvault is its own public repository (acryldev/acrylvault, npm acrylvault) for the all-in-one secrets server and secrets broker for agents: vault server, broker, web client, MCP, desktop app, install docs and prompt. acrylvault stays the TypeScript secure microVM project and is used here as a normal npm dependency (`acrylvault@0.2.4`) for shared crypto/OPAQUE/audit primitives. Git history before the split is in acryldev/acrylvault; this repository starts with the moved spec and code. Desktop releases come from acryldev/acrylvault v0.1.0 with installers named acrylvault-<os>-<arch>.<ext>; app, window, tray, web client and screens say acrylvault. AI agent access stays off by default. Old acrylvault v0.1.2 desktop release is superseded after acrylvault v0.1.0 is green; acrylblends/11-acrylvault is archived.
 
 ## Amendment 2026-12-21 (owner decision): one name, new home, AI off by default
 
@@ -66,9 +66,9 @@ that release is gated by the owner (see Release gates).
   microVM, below), starts them as its own child processes with no systemd, and opens the web
   client in its one window. It chooses free ports, generates its own local TLS material, and
   writes everything under the OS app-data folder:
-  - macOS: `~/Library/Application Support/ACRYL Vault`
-  - Windows: `%APPDATA%\ACRYL Vault`
-  - Linux: `$XDG_CONFIG_HOME/ACRYL Vault` (default `~/.config/ACRYL Vault`)
+  - macOS: `~/Library/Application Support/acrylvault`
+  - Windows: `%APPDATA%\acrylvault`
+  - Linux: `$XDG_CONFIG_HOME/acrylvault` (default `~/.config/acrylvault`)
 
   Vault data, broker state, TLS, logs, the tray/login preference and the local pairing token
   live there with 0700 directories and 0600 files. Nothing is written to `~/.acryl`.
@@ -79,7 +79,7 @@ that release is gated by the owner (see Release gates).
   hides the window; the local broker keeps serving connected agents until Quit. Open vault shows
   and focuses the window.
 - **Start at login** is off by default, remembered, and uses the OS login item on macOS and
-  Windows; on Linux the shell writes or removes `~/.config/autostart/acryl-vault.desktop`. When
+  Windows; on Linux the shell writes or removes `~/.config/autostart/acrylvault.desktop`. When
   enabled, the app starts hidden to the tray.
 - **Auto-update** uses the Blends desktop shell's updater and the repository's GitHub Latest
   release: a quiet check shortly after start and Check for Updates... in the tray/menu; it asks
@@ -127,7 +127,7 @@ The app's shell extension adds only the desktop-product responsibilities:
   remains the build/update/pack mechanism; the product window is our web client. The app's local
   service runs from the installed bundle and the window never navigates away from the local
   origin.
-- **Packaging:** `acrylblends pack --from . --product "ACRYL Vault"` on each OS (and the standard
+- **Packaging:** `acrylblends pack --from . --product "acrylvault"` on each OS (and the standard
   `.github/workflows/release.yml` from `acrylblends release-workflow`) builds the installers.
   Signing follows what the existing Blends packer does: the macOS bundle is ad-hoc signed and
   sealed (first start is right-click > Open until a Developer ID certificate is available), the
@@ -200,8 +200,8 @@ build time. The same check runs in the repo's gate.
 
 The prompt (canonical text; no owner secrets or passwords in it):
 
-> Set up ACRYL Vault for me. Read https://acryl.dev/acrylvault/install.md and follow it for
-> this computer: download the ACRYL Vault installer for my operating system and CPU, install and
+> Set up acrylvault for me. Read https://acryl.dev/acrylvault/install.md and follow it for
+> this computer: download the acrylvault installer for my operating system and CPU, install and
 > start it, and open the browser at the "Create your vault" page so I can choose my master
 > password. After I have created the vault, connect yourself as an agent named "desktop-agent"
 > with the scope the guide lists for a fresh vault, verify the MCP connection, and tell me the
@@ -230,7 +230,7 @@ a working MCP call.
 
 ## Proof, docs and release gates
 
-- **Installers:** build with `acrylblends pack --from . --product "ACRYL Vault"` on each OS /
+- **Installers:** build with `acrylblends pack --from . --product "acrylvault"` on each OS /
   CPU (macOS arm64 on AION, Windows x64 on mbpi9win, Linux x64 on z370n; the release workflow
   also builds macOS x64 and Linux packages). Record exact asset names, sizes and hashes.
 - **Walk on each OS:** install from the built installer on a clean throwaway user/home (AION Mac
