@@ -4,8 +4,8 @@ acrylvault is an all-in-one secrets server and secrets broker for agents: vault 
 
 ## Built on
 
-- **acrylmicrovmts** (MIT, https://github.com/acryldev/acrylmicrovmts): shared crypto, OPAQUE, audit and keyring primitives, used as a normal npm dependency (`acrylmicrovmts@0.2.4`).
-- **acrylmicrovm** (Apache-2.0, https://github.com/acryldev/acrylmicrovm): the local microVM runtime used by the desktop app where the host supports it; its NOTICE and Apache-2.0 licence apply to the bundled runtime and guest components.
+- **acrylmicrovmts** (MIT, https://github.com/acryldev/acrylmicrovmts): its TypeScript microVM layer (`acrylmicrovmts/microvms`) and shared crypto, OPAQUE, audit and keyring primitives, used as a normal npm dependency (`acrylmicrovmts@0.3.0`).
+- **acrylmicrovm** (Apache-2.0, https://github.com/acryldev/acrylmicrovm): the local microVM runtime that **acrylmicrovmts** depends on and uses for the desktop app's local microVM isolation; it ships transitively (acrylvault has no direct acrylmicrovm dependency). Its NOTICE and Apache-2.0 licence apply to the bundled runtime and guest components.
 - **ACRYL Blends desktop shell** (MIT, copied as the supported desktop-shell copy inside `apps/desktop/plugins/desktop-shell`): window security options, startup log, shutdown and GitHub release updater.
 
 ## OPAQUE (RFC 9807)
@@ -16,9 +16,9 @@ The zero-knowledge password login implements the OPAQUE asymmetric PAKE protocol
 
 | Component | Version | Licence |
 | --- | --- | --- |
-| acrylvault | 0.1.0 | MIT |
-| acrylmicrovmts | 0.2.4 | MIT |
-| acrylmicrovm (microVM SDK/runtime) | 0.13.4 | Apache-2.0 |
+| acrylvault | 0.1.1 | MIT |
+| acrylmicrovmts | 0.3.0 | MIT |
+| acrylmicrovm (runtime under acrylmicrovmts, transitive) | 0.13.4 | Apache-2.0 |
 | @serenity-kit/opaque (OPAQUE, RFC 9807) | 1.1.0 | MIT |
 | @noble/hashes (Argon2id, HKDF, SHA-256) | 1.8.0 | MIT |
 | libsodium-wrappers-sumo and libsodium-sumo | 0.8.4 | ISC |

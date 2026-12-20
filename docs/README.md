@@ -427,6 +427,6 @@ Older operator and library docs live under [`operators/`](operators/):
 - [operators/vault-server.md](operators/vault-server.md): server routes, files, certificates, what the operator can see.
 - [operators/agent-broker.md](operators/agent-broker.md): broker policy, tokens, guarantees and limits.
 - [operators/agent-broker-how-to.md](operators/agent-broker-how-to.md): raw HTTP call shape for agents.
-- [operators/how-to-use.md](operators/how-to-use.md): the e2ee core API tour and recipes.
-- [operators/architecture.md](operators/architecture.md), [operators/key-hierarchy.md](operators/key-hierarchy.md), [operators/protocol.md](operators/protocol.md), [operators/threat-model.md](operators/threat-model.md), [operators/testing.md](operators/testing.md), [operators/decisions.md](operators/decisions.md), [operators/provenance.md](operators/provenance.md), [operators/microvms.md](operators/microvms.md).
+- The vault/broker documentation above; crypto primitives from acrylmicrovmts are documented at https://github.com/acryldev/acrylmicrovmts.
+- [operators/architecture.md](operators/architecture.md), [operators/key-hierarchy.md](operators/key-hierarchy.md), [operators/protocol.md](operators/protocol.md), [operators/threat-model.md](operators/threat-model.md), [operators/testing.md](operators/testing.md), [operators/decisions.md](operators/decisions.md), [operators/provenance.md](operators/provenance.md), [docs/README.md](docs/README.md).
 - [specs/001-user-owned-vault.md](specs/001-user-owned-vault.md) and [specs/002-broker-vault-bitwarden.md](specs/002-broker-vault-bitwarden.md): design records and proof ledgers.

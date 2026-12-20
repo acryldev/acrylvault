@@ -193,26 +193,13 @@ function brokerAlive(port: number): Promise<boolean> {
   });
 }
 
-interface MicrovmRuntime {
-  getInfo(idOrName: string): Promise<unknown | null>;
-  remove(idOrName: string, force?: boolean): Promise<void>;
-  create(options: Record<string, unknown>, name?: string): Promise<{ id: string; start(): Promise<void>; stop(): Promise<void> }>;
-  shutdown(timeout?: number): Promise<void>;
-  close?: () => void;
-}
-
-interface MicrovmHandle {
-  readonly runtime: MicrovmRuntime;
-  readonly box: { stop(): Promise<void> };
-}
-
 const MICROVM_BOX_NAME = "acrylvault";
 const MICROVM_VAULT_PORT = 18443;
 const MICROVM_BROKER_PORT = 14322;
 
 export class LocalServices {
-  private runtime: MicrovmRuntime | undefined;
-  private microvm: MicrovmHandle | undefined;
+  private runtime: import("acrylmicrovmts/microvms").MicrovmRuntime | undefined;
+  private microvm: import("acrylmicrovmts/microvms").SecureEnvironment | undefined;
   private vault: ChildProcess | undefined;
   private broker: ChildProcess | undefined;
   private stopping = false;
@@ -346,39 +333,29 @@ export class LocalServices {
       `${JSON.stringify({ hostBrokerUrl: `http://127.0.0.1:${input.brokerPort}`, mcpCommand: input.mcpCommand, agentAccess: input.agentAccess }, null, 2)}\n`,
       { mode: 0o600 },
     );
-    const sdk = await import("acrylmicrovm");
+    const { MicrovmRuntime } = await import("acrylmicrovmts/microvms");
     // The native runtime holds a per-directory lock for the life of the object;
     // keep one runtime for the app and reuse it when the agent switch restarts the box.
-    const runtime = this.runtime ?? (new sdk.JsAcrylMicrovm({ homeDir: microvmHome }) as unknown as MicrovmRuntime);
+    const runtime = this.runtime ?? new MicrovmRuntime({ homeDir: microvmHome });
     this.runtime = runtime;
+    const env = await runtime.create({
+      name: MICROVM_BOX_NAME,
+      rootfsPath: rootfs,
+      cpus: 1,
+      memoryMib: 512,
+      volumes: [{ hostPath: input.home, guestPath: "/data" }],
+      ports: [
+        { hostIp: "127.0.0.1", hostPort: input.vaultPort, guestPort: MICROVM_VAULT_PORT },
+        ...(input.agentAccess ? [{ hostIp: "127.0.0.1", hostPort: input.brokerPort, guestPort: MICROVM_BROKER_PORT }] : []),
+      ],
+      network: { outbound: { mode: "enabled" }, inbound: { mode: "disabled" } },
+      entrypoint: ["/usr/local/bin/node", "/opt/acrylvault/guest-run.mjs"],
+      autoDelete: 0,
+    });
+    this.microvm = env;
     try {
-      if (await runtime.getInfo(MICROVM_BOX_NAME).catch(() => null)) {
-        await runtime.remove(MICROVM_BOX_NAME, true);
-      }
-    } catch {
-      // stale box state is replaced below
-    }
-    const box = await runtime.create(
-      {
-        rootfsPath: rootfs,
-        cpus: 1,
-        memoryMib: 512,
-        volumes: [{ hostPath: input.home, guestPath: "/data" }],
-        ports: [
-          { hostIp: "127.0.0.1", hostPort: input.vaultPort, guestPort: MICROVM_VAULT_PORT },
-          ...(input.agentAccess ? [{ hostIp: "127.0.0.1", hostPort: input.brokerPort, guestPort: MICROVM_BROKER_PORT }] : []),
-        ],
-        network: { outbound: { mode: "enabled" }, inbound: { mode: "disabled" } },
-        entrypoint: ["/usr/local/bin/node", "/opt/acrylvault/guest-run.mjs"],
-        autoDelete: 0,
-      },
-      MICROVM_BOX_NAME,
-    );
-    const handle: MicrovmHandle = { runtime, box };
-    this.microvm = handle;
-    try {
-      await box.start();
-      this.log(`microvm ${box.id} started on loopback ${String(input.vaultPort)}${input.agentAccess ? ` and ${String(input.brokerPort)}` : " (agent access off)"}`);
+      await env.start();
+      this.log(`microvm ${env.id} started on loopback ${String(input.vaultPort)}${input.agentAccess ? ` and ${String(input.brokerPort)}` : " (agent access off)"}`);
       await waitFor(() => vaultAlive(input.vaultPort, this.tls.caPem));
       if (input.agentAccess) await waitFor(() => brokerAlive(input.brokerPort));
     } catch (error) {
@@ -388,16 +365,16 @@ export class LocalServices {
   }
 
   private async stopMicrovm(options: { shutdownRuntime?: boolean } = {}): Promise<void> {
-    const handle = this.microvm;
+    const env = this.microvm;
     this.microvm = undefined;
-    if (handle !== undefined) {
+    if (env !== undefined) {
       try {
-        await handle.box.stop();
+        await env.stop();
       } catch {
         // box may already be stopped
       }
       try {
-        await handle.runtime.remove(MICROVM_BOX_NAME, true);
+        await env.destroy();
       } catch {
         // box may already be removed
       }
@@ -409,11 +386,6 @@ export class LocalServices {
         await runtime.shutdown(3000);
       } catch {
         // runtime may already be shutting down
-      }
-      try {
-        runtime.close?.();
-      } catch {
-        // runtime may already be closed
       }
     }
   }

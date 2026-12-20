@@ -94,6 +94,8 @@ function packageDir(fromDir, name) {
 function copyModule(name, fromDir, modulesOut, seen) {
   if (seen.has(name)) return;
   seen.add(name);
+  // The guest only runs the vault/broker CLI; the native microVM runtime is for the host.
+  if (name === "acrylmicrovm" || name.startsWith("acrylmicrovm-")) return;
   const source = packageDir(fromDir, name);
   if (!source.startsWith(join(root, "node_modules"))) {
     throw new Error(`package ${name} resolved outside node_modules: ${source}`);
