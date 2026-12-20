@@ -60,6 +60,7 @@ See [NOTICE.md](NOTICE.md) for the full attributions and library licences.
 
 - [Documentation](docs/README.md) · [Agent install guide](docs/install.md) · [llms.txt](docs/llms.txt)
 - [Spec 003: acrylvault desktop app](docs/specs/003-desktop-app.md)
+- [Spec 001: user-owned vault](docs/specs/001-user-owned-vault.md)
 - [Spec 002: broker and vault with Bitwarden](docs/specs/002-broker-vault-bitwarden.md)
 - [Spec 004: agent secrets server Blend (planned, not started)](docs/specs/004-agent-secrets-server-plan.md)
 - Desktop app source: [apps/desktop](apps/desktop/README.md)
