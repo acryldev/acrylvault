@@ -36,6 +36,9 @@ jobs:
       # A Debian package is built with fakeroot and dpkg; the hosted image has dpkg, not always fakeroot.
       - if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y fakeroot
+      - name: Verify the package
+        shell: bash
+        run: npm ci --no-audit --no-fund && npm run check
       # The installed app's About shows its package version: a release carries its tag's (v1.2.0 -> 1.2.0).
       - name: Version from the tag
         if: github.event_name == 'push'

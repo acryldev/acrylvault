@@ -297,6 +297,7 @@ async function upMain(args: string[], io: Io): Promise<number> {
       "no-tailscale": { type: "boolean", default: false },
       "remove-after-claim": { type: "string", multiple: true, default: [] },
       "unit-dir": { type: "string" },
+      "service-mode": { type: "string" },
     },
   });
   const result = await up({
@@ -313,6 +314,9 @@ async function upMain(args: string[], io: Io): Promise<number> {
       ? { removeAfterClaim: values["remove-after-claim"].map((file) => resolve(file)) }
       : {}),
     ...(values["unit-dir"] === undefined ? {} : { unitDir: resolve(values["unit-dir"]) }),
+    ...(values["service-mode"] === "none" || values["service-mode"] === "systemd" || values["service-mode"] === "launchd" || values["service-mode"] === "auto"
+      ? { serviceMode: values["service-mode"] }
+      : {}),
   });
   io.out("acrylvault is ready.");
   io.out(`Open: ${result.url}`);
@@ -337,6 +341,7 @@ function uninstallMain(args: string[], io: Io): number {
       instance: { type: "string" },
       "keep-data": { type: "boolean", default: false },
       "unit-dir": { type: "string" },
+      "service-mode": { type: "string" },
     },
   });
   const homeArg = values.home === undefined ? undefined : resolve(values.home);
@@ -345,6 +350,9 @@ function uninstallMain(args: string[], io: Io): number {
     ...(values.instance === undefined ? {} : { instance: values.instance }),
     ...(values["keep-data"] ? { keepData: true } : {}),
     ...(values["unit-dir"] === undefined ? {} : { unitDir: resolve(values["unit-dir"]) }),
+    ...(values["service-mode"] === "none" || values["service-mode"] === "systemd" || values["service-mode"] === "launchd" || values["service-mode"] === "auto"
+      ? { serviceMode: values["service-mode"] }
+      : {}),
   });
   io.out(values["keep-data"] ? "acrylvault services removed; data kept." : "acrylvault uninstalled.");
   return 0;

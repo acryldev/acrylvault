@@ -3,7 +3,6 @@ dist/
 apps/desktop/node_modules/
 apps/desktop/dist/
 apps/desktop/vendor/microvm/
-package-lock.json
 .env
 .env.*
 .DS_Store

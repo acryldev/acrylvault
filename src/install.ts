@@ -344,7 +344,7 @@ function setupTls(home: string, vaultPort: number, existing: AppConfig | undefin
 
 // ---- setup state ---------------------------------------------------------------
 
-function ensureState(home: string, options: UpOptions): { setupCode: string; setupMode: "create" | "claim"; setupFile: string } {
+async function ensureState(home: string, options: UpOptions): Promise<{ setupCode: string; setupMode: "create" | "claim"; setupFile: string }> {
   const dataDir = vaultDir(home);
   const brokerState = brokerDir(home);
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
@@ -364,7 +364,7 @@ function ensureState(home: string, options: UpOptions): { setupCode: string; set
   }
   // Validate policy and make sure vault secrets exist before the services start.
   loadBrokerPolicy(brokerState);
-  void loadServerSecrets(dataDir);
+  await loadServerSecrets(dataDir);
 
   const setupFile = setupFileFor(dataDir);
   const code = generateSetupCode();
@@ -662,7 +662,7 @@ export async function up(options: UpOptions = {}): Promise<UpResult> {
     updatedAt: now,
   };
   writeConfig(home, config);
-  const setup = ensureState(home, options);
+  const setup = await ensureState(home, options);
   if (options.serviceMode !== "none") {
     const spec: ServiceSpec = {
       node: process.execPath,
