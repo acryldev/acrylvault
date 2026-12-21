@@ -82,3 +82,7 @@ All screenshots use sample data and the acrylvault title; no real keys or addres
 | `use-with-bitwarden-desktop-light.png` | 1440x900 | Settings scrolled to the Use with Bitwarden card (light, desktop 1440 wide) |
 | `use-with-bitwarden-phone-dark.png` | 390x844 | Settings scrolled to the Use with Bitwarden card (dark, phone 390 wide) |
 | `use-with-bitwarden-phone-light.png` | 390x844 | Settings scrolled to the Use with Bitwarden card (light, phone 390 wide) |
+
+## Follow-ups
+
+- **macOS and Windows tray/menu-bar menu screenshots:** still open. Capture the real tray or menu-bar menu for the desktop app on AION (macOS) and mbpi9win (Windows) once either host has an unlocked display session, then add them as `desktop-macos-tray.png` and `desktop-windows-tray.png` and update this manifest. The window screenshots for macOS and Windows are already in this folder; the Linux tray menu is `desktop-linux-tray.png`.
