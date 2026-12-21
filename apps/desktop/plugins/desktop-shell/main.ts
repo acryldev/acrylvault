@@ -59,7 +59,8 @@ function mcpCommandTemplate(): string {
     return `${cmd} --broker-url {{brokerUrl}} --token {{token}}`;
   }
   const exe = `"${process.execPath.replace(/"/g, '\\"')}"`;
-  return `${exe} --mcp --broker-url {{brokerUrl}} --token {{token}}`;
+  const script = `"${join(appRoot, "mcp.mjs").replace(/"/g, '\\"')}"`;
+  return `ELECTRON_RUN_AS_NODE=1 ${exe} ${script} --broker-url {{brokerUrl}} --token {{token}}`;
 }
 
 async function smoke(): Promise<void> {
