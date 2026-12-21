@@ -4,6 +4,12 @@
 
 > Moved from `acryldev/acrylmicrovmts@1b1f6a9` on 2026-12-21. Built on [acrylmicrovmts](https://github.com/acryldev/acrylmicrovmts) for its TypeScript microVM layer and crypto primitives, used as a normal npm dependency; see [NOTICE.md](NOTICE.md) for attributions.
 
+![acrylvault: your items, in the app or in any Bitwarden app](docs/assets/site/items-desktop-light.png)
+
+[![Install acrylvault in 1, 2, 3: download, open, choose a password, add an item, connect Bitwarden](docs/assets/site/install-film.jpg)](docs/assets/site/install-film.mp4)
+
+**Watch:** [Install in 1, 2, 3 (30 s, silent)](docs/assets/site/install-film.mp4) · [How it works (36 s, silent)](docs/assets/site/how-it-works.mp4) · [Let your AI agent set it up (30 s, silent)](docs/assets/site/agent-film.mp4)
+
 ## Download
 
 One installer, everything inside. First start of the unsigned build: on macOS right-click the app and choose Open; on Windows click More info, then Run anyway.
@@ -25,6 +31,8 @@ Copy this prompt into Claude Code, DeepSeek or another agent. It installs acrylv
 Set up acrylvault for me. Read https://acryl.dev/acrylvault/install.md and follow it for this computer: download the acrylvault installer for my operating system and CPU, install and start it, and open the browser at the "Create your vault" page so I can choose my master password. After I have created the vault, ask me to turn on "Let AI agents use selected keys" in Settings (it is off by default), then connect yourself as an agent named "desktop-agent" with the scope the guide lists for a fresh vault, verify the MCP connection, and tell me the one-line MCP command. Do not ask me to run terminal commands, install Node, or paste any key; never print or store my master password.
 ```
 <!-- agent-setup-prompt:end -->
+
+[![Let your AI agent set it up](docs/assets/site/agent-film.jpg)](docs/assets/site/agent-film.mp4)
 
 Machine-readable install guide: [docs/install.md](docs/install.md) and [docs/llms.txt](docs/llms.txt), served at <https://acryl.dev/acrylvault/install.md> and <https://acryl.dev/acrylvault/llms.txt>.
 

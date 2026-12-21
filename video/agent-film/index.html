@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>acrylvault agent film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+      @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: oklch(0.985 0.003 230); }
+      #root {
+        --ground: oklch(0.985 0.003 230);
+        --ink: oklch(0.18 0.016 240);
+        --muted: oklch(0.49 0.018 240);
+        --border: oklch(0.86 0.012 230);
+        --surface: oklch(0.965 0.006 230);
+        --card: oklch(0.995 0.002 230);
+        --teal: oklch(0.48 0.14 205);
+        position: absolute; inset: 0; overflow: hidden;
+        background: var(--ground); color: var(--ink);
+        font-family: "Manrope", sans-serif;
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+          linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      header { position: absolute; left: 56px; right: 56px; top: 36px; display: flex; align-items: center; justify-content: space-between; z-index: 6; }
+      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; }
+      .top-label { font: 500 11px/1 "DM Mono", monospace; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+      .eyebrow { font: 500 12px/1 "DM Mono", monospace; letter-spacing: 0.16em; color: var(--teal); text-transform: uppercase; }
+      .scene { position: absolute; inset: 0; opacity: 0; }
+      .step { display: grid; grid-template-columns: 356px 1fr; gap: 44px; padding: 112px 56px 46px; align-items: center; }
+      .copy h2 { margin: 18px 0 14px; font-size: 44px; line-height: 1.06; font-weight: 760; letter-spacing: -0.03em; }
+      .copy p { font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 335px; }
+      .shot { position: relative; width: 100%; height: 510px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+      .frame { overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 0 26px 70px oklch(0.2 0.02 240 / 0.14); }
+      .frame img { display: block; width: 100%; height: auto; }
+      #intro, #outro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 42px; }
+      #outro { opacity: 0; }
+      .hero-icon { width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 26px 70px oklch(0.2 0.02 240 / 0.18); }
+      #intro h1, #outro h1 { margin-top: 12px; font-size: 68px; font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; max-width: 900px; }
+      #intro p, #outro p { font: 400 18px/1.5 "DM Mono", monospace; color: var(--muted); }
+      .outro-note { margin-top: 6px; font-size: 17px; font-weight: 600; color: var(--ink); }
+      .accent { color: var(--teal); }
+      .terminal-scene .copy { position: absolute; left: 64px; top: 96px; width: 1000px; }
+      .terminal-scene .copy h2 { margin: 12px 0 8px; font-size: 40px; }
+      .terminal-scene .copy p { max-width: 800px; font-size: 16px; }
+      .terminal-frame { position: absolute; left: 64px; top: 278px; width: 1152px; }
+      .prompt-frame { width: 790px; }
+      .form-frame { height: 510px; }
+      .form-frame img { height: 100%; width: auto; }
+      .agents-frame { width: 790px; }
+      .switch-frame { width: 790px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="agent-film" data-start="0" data-width="1280" data-height="720" data-duration="30">
+      <div class="grid"></div>
+      <header id="top">
+        <div class="brand"><img src="assets/icon.png" alt="" /> acrylvault</div>
+        <div class="top-label">Let your AI agent set it up</div>
+      </header>
+
+      <section id="intro" class="scene">
+        <img class="hero-icon" src="assets/icon.png" alt="" />
+        <div class="eyebrow">Hands-off setup</div>
+        <h1>Let your AI agent set it up.</h1>
+        <p>copy one prompt · it installs acrylvault and connects itself</p>
+      </section>
+
+      <section id="s1" class="scene step">
+        <div class="copy">
+          <p class="eyebrow">Step 01 · Copy the prompt</p>
+          <h2>Copy the prompt into your agent.</h2>
+          <p>Claude Code, DeepSeek or any agent that can run commands. It never sees your master password.</p>
+        </div>
+        <div class="shot"><div class="frame prompt-frame"><img src="assets/prompt.png" alt="" /></div></div>
+      </section>
+
+      <section id="s2" class="scene terminal-scene">
+        <div class="copy">
+          <p class="eyebrow">Step 02 · The agent installs</p>
+          <h2>It downloads the app and sets it up.</h2>
+          <p>It follows install.md for this computer: download the release, unpack it, start acrylvault and open the browser for you.</p>
+        </div>
+        <div class="frame terminal-frame"><img src="assets/terminal.png" alt="" /></div>
+      </section>
+
+      <section id="s3" class="scene step">
+        <div class="copy">
+          <p class="eyebrow">Step 03 · Your password</p>
+          <h2>You choose the master password.</h2>
+          <p>It stays on your computer, in the browser. The agent never sees it and never asks for it.</p>
+        </div>
+        <div class="shot"><div class="frame form-frame"><img src="assets/create.png" alt="" /></div></div>
+      </section>
+
+      <section id="s4" class="scene step">
+        <div class="copy">
+          <p class="eyebrow">Step 04 · Connected</p>
+          <h2>Turn it on. The agent connects.</h2>
+          <p>Settings › Let AI agents use selected keys. Then the agent gets a scoped key, never a raw secret.</p>
+        </div>
+        <div class="shot">
+          <div class="frame agents-frame"><img src="assets/agents.png" alt="" /></div>
+          <div class="frame switch-frame"><img src="assets/switch.png" alt="" /></div>
+        </div>
+      </section>
+
+      <section id="outro" class="scene">
+        <img class="hero-icon" src="assets/icon.png" alt="" />
+        <div class="eyebrow">acrylvault</div>
+        <h1>AI agents are optional.</h1>
+        <p>Off until you turn them on. One prompt sets it up.</p>
+        <div class="outro-note">Download at <span class="accent">acryl.dev/acrylvault</span></div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const showScene = (id, t, dur = 0.45) => {
+        tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: dur, ease: "power3.out", immediateRender: false }, t);
+      };
+      const hideScene = (id, t, dur = 0.32) => {
+        tl.to(id, { opacity: 0, y: -16, duration: dur, ease: "power2.in" }, t);
+      };
+      tl.fromTo("#intro", { opacity: 1, y: 0 }, { y: -16, duration: 2.9, ease: "none" }, 0);
+      tl.to("#intro", { opacity: 0, y: -16, duration: 0.35, ease: "power2.in" }, 2.8);
+
+      showScene("#s1", 3.15);
+      tl.fromTo("#s1 .prompt-frame", { scale: 1.0 }, { scale: 1.04, duration: 4.7, ease: "none", transformOrigin: "50% 40%" }, 3.15);
+      hideScene("#s1", 7.55);
+
+      showScene("#s2", 7.95);
+      tl.fromTo("#s2 .terminal-frame", { y: 18 }, { y: 0, duration: 6.8, ease: "sine.out" }, 7.95);
+      hideScene("#s2", 14.65);
+
+      showScene("#s3", 15.05);
+      tl.fromTo("#s3 .form-frame", { scale: 1.0 }, { scale: 1.04, duration: 5.2, ease: "none", transformOrigin: "50% 45%" }, 15.05);
+      hideScene("#s3", 19.95);
+
+      showScene("#s4", 20.35);
+      tl.fromTo("#s4 .agents-frame", { y: 10 }, { y: 0, duration: 5.4, ease: "sine.inOut" }, 20.7);
+      tl.fromTo("#s4 .switch-frame", { y: 10 }, { y: 0, duration: 5.4, ease: "sine.inOut" }, 20.7);
+      hideScene("#s4", 25.55);
+
+      showScene("#outro", 25.95, 0.55);
+      tl.to("#outro .hero-icon", { y: -6, duration: 4.0, ease: "sine.inOut" }, 25.95);
+      window.__timelines["agent-film"] = tl;
+    </script>
+  </body>
+</html>

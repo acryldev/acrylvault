@@ -412,7 +412,7 @@ put this behind an existing MITM proxy, and the limits you must not paper over.
 screenshots in the README come from it.
 
 Live: **<https://acryl.dev/acrylvault>** · Explainer:
-[`docs/assets/video/how-it-works.mp4`](assets/video/how-it-works.mp4).
+[`docs/assets/site/how-it-works.mp4`](../assets/site/how-it-works.mp4).
 
 ## Next
 

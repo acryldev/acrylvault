@@ -1327,6 +1327,7 @@ a {
 
 .agent-card {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 14px;
   padding: 16px;
@@ -1336,14 +1337,24 @@ a {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
+.agent-identity,
+.agent-name,
+.agent-meta,
+.agent-lastuse span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .agent-card.revoked {
   opacity: 0.72;
 }
 
 .agent-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 10px;
   gap: 10px;
 }
 
