@@ -114,7 +114,7 @@ The default install is reachable only from this machine at `127.0.0.1`. Use the 
 
 The same vault also ships as a desktop app for macOS, Windows and Linux. Download the installer from [README](../README.md), open it, and choose your master password: the first run goes straight to **Create your vault** with no setup code. The app runs the vault and broker on `127.0.0.1`, lives in the menu bar or tray, and offers **Let AI agents use selected keys** off by default in Settings.
 
-Window captures: [macOS light](assets/site/desktop-macos-light.png) · [macOS dark](assets/site/desktop-macos-dark.png) · [Windows light](assets/site/desktop-windows-light.png) · [Windows dark](assets/site/desktop-windows-dark.png) · [Linux light](assets/site/desktop-linux-light.png) · [Linux dark](assets/site/desktop-linux-dark.png) · [Linux tray menu](assets/site/desktop-linux-tray.png).
+Window captures: [macOS light](assets/site/desktop-macos-light.png) · [macOS dark](assets/site/desktop-macos-dark.png) · [Windows light](assets/site/desktop-windows-light.png) · [Windows dark](assets/site/desktop-windows-dark.png) · [Linux light](assets/site/desktop-linux-light.png) · [Linux dark](assets/site/desktop-linux-dark.png) · [macOS tray menu](assets/site/desktop-macos-tray.png) · [Linux tray menu](assets/site/desktop-linux-tray.png).
 
 ## Use with Bitwarden apps
 

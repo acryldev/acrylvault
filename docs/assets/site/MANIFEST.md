@@ -47,6 +47,7 @@ All screenshots use sample data and the acrylvault title; no real keys or addres
 | `desktop-linux-tray.png` | 281x172 | Linux tray menu: Open vault, Lock, Copy server URL for Bitwarden apps, Start at login, Check for Updates..., Quit |
 | `desktop-macos-dark.png` | 1200x808 | Desktop app window on macOS, dark (AION proof capture, one sample item) |
 | `desktop-macos-light.png` | 1200x808 | Desktop app window on macOS, light (AION proof capture, one sample item) |
+| `desktop-macos-tray.png` | 254x177 | macOS menu-bar menu: Open vault, Lock, Copy server URL for Bitwarden apps, Start at login, Check for Updates..., Quit (light system appearance; follows the system theme) |
 | `desktop-windows-dark.png` | 1780x1250 | Desktop app window on Windows, dark (title bar and menu bar included) |
 | `desktop-windows-light.png` | 1780x1250 | Desktop app window on Windows, light (title bar and menu bar included) |
 | `folders-desktop-dark.png` | 1440x900 | Items with the Work folder selected and its rename/delete tools (dark, desktop 1440 wide) |
@@ -85,4 +86,4 @@ All screenshots use sample data and the acrylvault title; no real keys or addres
 
 ## Follow-ups
 
-- **macOS and Windows tray/menu-bar menu screenshots:** still open. Capture the real tray or menu-bar menu for the desktop app on AION (macOS) and mbpi9win (Windows) once either host has an unlocked display session, then add them as `desktop-macos-tray.png` and `desktop-windows-tray.png` and update this manifest. The window screenshots for macOS and Windows are already in this folder; the Linux tray menu is `desktop-linux-tray.png`.
+- **Windows tray menu screenshot:** still open. Capture the real tray menu for the desktop app on mbpi9win once that host has an unlocked screen without the blackout overlay, then add it as `desktop-windows-tray.png` and update this manifest. The Windows window screenshots are already in this folder; the Linux and macOS tray menus are `desktop-linux-tray.png` and `desktop-macos-tray.png`.
