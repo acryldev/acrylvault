@@ -2,7 +2,7 @@
 
 acrylvault is a small secrets vault you run yourself, with a web client, a Bitwarden-compatible server, and a local broker that lets agents use credentials without ever holding them.
 
-You can add items in our web client or in any standard Bitwarden app (browser extension, desktop app, phone app, CLI). The vault server stores only encrypted data. Your master password never leaves your browser or Bitwarden app.
+You can add items in our web client. With a server install, any standard Bitwarden app (browser extension, desktop app, phone app, CLI) opens the same vault; a desktop install accepts Bitwarden apps on this computer. The vault server stores only encrypted data. Your master password never leaves your browser or Bitwarden app.
 
 > **Prototype, no external audit yet.** Use it for test entries, or keep a backup you control. The [security model](#security-model-in-plain-words) below says what the server can and cannot see, plainly. [How it works (36 s, silent)](assets/site/how-it-works.mp4).
 
@@ -81,7 +81,7 @@ Your master password unlocks your vault only on your device. It is never sent to
 |---|---|
 | ![Create your vault, desktop light](assets/site/create-server-form-light.png) | ![Set your master password, desktop light](assets/site/claim-form-light.png) |
 
-Phone and dark versions of every screen are in the [screenshot gallery](operators/user-guide.md#screenshots-every-screen-in-both-layouts-and-themes).
+Phone and dark versions of every screen are in the [screenshot gallery](operators/user-guide.md#7-screenshots-every-screen-in-both-layouts-and-themes).
 
 After setup, later visits show **Welcome back**. Enter your email and master password, or select **Unlock vault**.
 
@@ -118,7 +118,7 @@ Window captures: [macOS light](assets/site/desktop-macos-light.png) · [macOS da
 
 ## Use with Bitwarden apps
 
-Our web client and the standard Bitwarden apps open the same encrypted items. Add an item in Bitwarden and it appears here after **Refresh** (or on the next visit); edit it here and Bitwarden sees the change on its next sync.
+Our web client and the standard Bitwarden apps open the same encrypted items. With a desktop install, this works for Bitwarden apps on the same computer: its certificate covers only `127.0.0.1` and `localhost`, so a phone cannot connect to it; use a server install for phones and other devices. Add an item in Bitwarden and it appears here after **Refresh** (or on the next visit); edit it here and Bitwarden sees the change on its next sync.
 
 First copy the server URL: open **Settings** in the web client, find **Use with Bitwarden**, and select **Copy URL** next to **Server URL**. It is the same URL you opened the web client at.
 
@@ -420,8 +420,8 @@ acrylvault is a prototype. It has no external security audit yet. Do not put you
 
 What the vault server sees, and does not see:
 
-- **Items are encrypted on your device.** The web client and the Bitwarden apps encrypt each item with a key derived from your master password before sending it. The server stores ciphertext, item names in ciphertext, sizes and timestamps. It cannot read your usernames, passwords, notes or website addresses.
-- **Your master password is never sent.** In our web client, login uses OPAQUE (a password login that does not send the password or a password hash to the server). Bitwarden apps send a derived login hash; the server stores a further hash, never the master password.
+- **Items are encrypted on your device.** The web client and the Bitwarden apps encrypt each item with a key derived from your master password before sending it. The server stores ciphertext (item names too), sizes and timestamps, plus account records and a password verifier. It cannot read your usernames, passwords, notes or website addresses.
+- **Your master password is never sent.** In our web client, login uses OPAQUE (a password login that does not send the password or a password hash to the server). Bitwarden apps send a derived login hash; the server stores `scrypt(salt, HMAC-SHA256(pepper, masterPasswordHash))`. The random pepper and OPAQUE setup live in `secrets.json` (mode 0600), apart from the vault database, so a stolen database alone cannot test password guesses; an attacker with both the database and the server secrets can guess weak master passwords offline.
 - **The server can see metadata:** how many items and folders you have, their sizes, when they change, when you log in, and the server URL you use. That is normal for an encrypted vault and is not hidden.
 - **The server cannot stop a modified web client.** Whoever controls the server (or a network attacker who can change the served page) could serve a malicious web client that steals your master password while you type it. That is why the certificate matters and why you should run the vault on a machine you control.
 - **The broker can decrypt items while it runs.** To let an agent use a credential, the broker holds a key envelope for your vault. The broker decrypts only the item for an allowed call, in memory, for that one request. It never writes the plaintext into the vault, the audit log, or the agent's response. Anyone who controls the broker host, or can read the vault files and the broker key files together, can recover the vault items. Run the broker on a machine you trust, and keep it on loopback or your private tailnet.
@@ -434,7 +434,7 @@ For the full tiers and guarantees, read [operators/threat-model.md](operators/th
 
 ## All screenshots and operator docs
 
-Every web client screen is captured at desktop 1440 wide and phone 390 wide, in light and dark themes, under [`assets/site/`](assets/site). The full gallery with those tables is in [operators/user-guide.md](operators/user-guide.md#screenshots-every-screen-in-both-layouts-and-themes).
+Every web client screen is captured at desktop 1440 wide and phone 390 wide, in light and dark themes, under [`assets/site/`](assets/site). The full gallery with those tables is in [operators/user-guide.md](operators/user-guide.md#7-screenshots-every-screen-in-both-layouts-and-themes).
 
 Older operator and library docs live under [`operators/`](operators/):
 

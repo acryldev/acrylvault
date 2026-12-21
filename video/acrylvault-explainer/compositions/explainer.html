@@ -66,6 +66,7 @@
     .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 400 21px/1.2 "DM Mono", monospace; }
     .row .k { color: var(--muted); }
     .row .v { color: var(--ink); }
+    #server .row { font-size: 18px; }
     .row .no { color: oklch(0.6 0.21 25); }
     .row .yes { color: var(--green); }
     .dots { font: 400 26px/1 "DM Mono", monospace; letter-spacing: 0.22em; color: var(--ink); }
@@ -108,7 +109,7 @@
       <img class="mark-img" src="assets/icon.png" alt="" />
       <div class="wordmark">acrylvault <span>·</span> your secrets, yours alone</div>
       <h1>Encrypted at rest.<br />Blind by design.</h1>
-      <p>master password · encrypted items · signed activity · Bitwarden apps</p>
+      <p>master password · encrypted items · signed activity · Bitwarden apps on a server</p>
     </div>
 
     <!-- A · LOGIN -->
@@ -137,13 +138,13 @@
       </div>
     </div>
 
-    <div class="card" id="server" style="left: 820px; top: 676px; width: 990px; height: 150px">
+    <div class="card" id="server" style="left: 810px; top: 676px; width: 1020px; height: 150px">
       <div class="hd"><b>vault server</b> · what it stores</div>
-      <div class="rows" style="flex-direction: row; gap: 46px">
+      <div class="rows" style="flex-direction: row; gap: 12px; font-size: 18px">
         <div class="row"><span class="k">password</span><span class="v no">none</span></div>
         <div class="row"><span class="k">exportKey</span><span class="v no">none</span></div>
         <div class="row"><span class="k">user key</span><span class="v">wrapped</span></div>
-        <div class="row"><span class="k">password hash</span><span class="v no">absent</span></div>
+        <div class="row"><span class="k">password hash</span><span class="v">peppered verifier only</span></div>
       </div>
     </div>
 
@@ -225,7 +226,7 @@
     <div class="eyebrow" id="eb4">BITWARDEN</div>
     <div class="cap" id="c4">
       <span class="w">Any</span> <span class="w">Bitwarden</span> <span class="w">app,</span><br />
-      <span class="w">your</span> <span class="w"><span class="hl">vault.</span></span>
+      <span class="w">with</span> <span class="w">a</span> <span class="w">server</span> <span class="w"><span class="hl">install.</span></span>
     </div>
 
     <div class="url" id="url" style="left: 820px; top: 300px; width: 1010px; height: 96px">
@@ -247,17 +248,16 @@
       <div class="rows">
         <div class="doc-line" id="d1">Your items, in the app.</div>
         <div class="doc-line" id="d2">Edits here and there sync.</div>
-        <div class="doc-line" id="d3" style="margin-top: 6px"><span class="tick ok">pointed at your vault</span></div>
+        <div class="doc-line" id="d3" style="margin-top: 6px"><span class="tick ok">pointed at your server install</span></div>
       </div>
     </div>
 
     <!-- E · CLOSE -->
     <div class="eyebrow" id="eb5">ACRYLVAULT</div>
-    <div class="cap" id="c5" style="top: 380px; font-size: 64px; width: 620px">
-      <span class="w">Zero</span> <span class="w">plaintext</span> <span class="w">bytes.</span><br />
-      <span class="w"><span class="hl">Nothing to leak.</span></span>
+    <div class="cap" id="c5" style="top: 380px; font-size: 58px; width: 760px">
+      <span class="w">Zero</span> <span class="w">plaintext</span> <span class="w"><span class="hl">stored.</span></span>
     </div>
-    <div class="chip good" id="zero" style="left: 830px; top: 700px">0 plaintext bytes</div>
+    <div class="chip good" id="zero" style="left: 830px; top: 700px">0 plaintext stored</div>
   </div>
 
   <script>

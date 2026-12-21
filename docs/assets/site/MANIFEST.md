@@ -16,8 +16,8 @@ All screenshots use sample data and the acrylvault title; no real keys or addres
 | `agents-off-desktop-light.png` | 1440x966 | Agents page with AI agent access off (default) (light, desktop 1440 wide) |
 | `agents-off-phone-dark.png` | 390x1676 | Agents page with AI agent access off (default) (dark, phone 390 wide) |
 | `agents-off-phone-light.png` | 390x1676 | Agents page with AI agent access off (default) (light, phone 390 wide) |
-| `agents-phone-dark.png` | 390x1808 | Agents page with one connected agent (desktop-agent), a pending approval request and available scopes (dark, phone 390 wide) |
-| `agents-phone-light.png` | 390x1808 | Agents page with one connected agent (desktop-agent), a pending approval request and available scopes (light, phone 390 wide) |
+| `agents-phone-dark.png` | 390x1826 | Agents page with one connected agent (desktop-agent), a pending approval request and available scopes (dark, phone 390 wide) |
+| `agents-phone-light.png` | 390x1826 | Agents page with one connected agent (desktop-agent), a pending approval request and available scopes (light, phone 390 wide) |
 | `bitwarden-1.png` | 380x640 | Bitwarden extension self-hosted environment form with the Server URL filled |
 | `bitwarden-2.png` | 380x640 | Bitwarden extension sign-in screen with proof@example.com, accessing self-hosted |
 | `bitwarden-3.png` | 380x900 | Bitwarden extension signed in with all 8 items synced |
@@ -44,19 +44,19 @@ All screenshots use sample data and the acrylvault title; no real keys or addres
 | `create-server-phone-light.png` | 390x844 | Server install first run: Create your vault with a setup code (light, phone 390 wide) |
 | `desktop-linux-dark.png` | 1200x840 | Desktop app window on Linux, dark (window menu bar included) |
 | `desktop-linux-light.png` | 1200x840 | Desktop app window on Linux, light (window menu bar included) |
-| `desktop-linux-tray.png` | 320x230 | Linux tray menu: Open vault, Lock, Copy server URL for Bitwarden apps, Start at login, Check for Updates..., Quit |
+| `desktop-linux-tray.png` | 281x172 | Linux tray menu: Open vault, Lock, Copy server URL for Bitwarden apps, Start at login, Check for Updates..., Quit |
 | `desktop-macos-dark.png` | 1200x808 | Desktop app window on macOS, dark (AION proof capture, one sample item) |
 | `desktop-macos-light.png` | 1200x808 | Desktop app window on macOS, light (AION proof capture, one sample item) |
-| `desktop-windows-dark.png` | 1800x1260 | Desktop app window on Windows, dark (title bar and menu bar included) |
-| `desktop-windows-light.png` | 1800x1260 | Desktop app window on Windows, light (title bar and menu bar included) |
+| `desktop-windows-dark.png` | 1780x1250 | Desktop app window on Windows, dark (title bar and menu bar included) |
+| `desktop-windows-light.png` | 1780x1250 | Desktop app window on Windows, light (title bar and menu bar included) |
 | `folders-desktop-dark.png` | 1440x900 | Items with the Work folder selected and its rename/delete tools (dark, desktop 1440 wide) |
 | `folders-desktop-light.png` | 1440x900 | Items with the Work folder selected and its rename/delete tools (light, desktop 1440 wide) |
 | `folders-phone-dark.png` | 390x844 | Items with the Work folder selected and its rename/delete tools (dark, phone 390 wide) |
 | `folders-phone-light.png` | 390x844 | Items with the Work folder selected and its rename/delete tools (light, phone 390 wide) |
 | `how-it-works.jpg` | 1920x1080 | Explainer poster at 23 s |
-| `how-it-works.mp4` | 1920x1080, 36.0 s, h264, 0.8 MB | 36 s explainer, rebranded for acrylvault |
+| `how-it-works.mp4` | 1920x1080, 36.0 s, h264, 0.9 MB | 36 s explainer: one master password, a peppered password verifier only, zero plaintext stored; Bitwarden apps on a server install |
 | `install-film.jpg` | 1280x720 | Install in 1, 2, 3 poster at 10.5 s |
-| `install-film.mp4` | 1280x720, 30.0 s, h264, 2.5 MB | 30 s Install in 1, 2, 3 film (silent, captions burned in) |
+| `install-film.mp4` | 1280x720, 30.0 s, h264, 2.4 MB | 30 s Install in 1, 2, 3 film: three steps (download, open and choose a password, add an item and connect Bitwarden on a server install); silent, captions burned in |
 | `item-desktop-dark.png` | 1440x900 | Edit item dialog with folder and broker scope (dark, desktop 1440 wide) |
 | `item-desktop-light.png` | 1440x900 | Edit item dialog with folder and broker scope (light, desktop 1440 wide) |
 | `item-phone-dark.png` | 390x844 | Edit item dialog with folder and broker scope (dark, phone 390 wide) |
