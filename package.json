@@ -1,6 +1,6 @@
 {
   "name": "acrylvault",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "acrylvault: your passwords and keys, yours alone. All-in-one secrets server and secrets broker for agents, with a Bitwarden-compatible vault, web client, MCP server and desktop app.",
   "license": "MIT",
   "author": "WebBoxes s.r.o.",
