@@ -54,6 +54,10 @@ async function runMcp(): Promise<void> {
 }
 
 function mcpCommandTemplate(): string {
+  if (process.platform === "win32") {
+    const cmd = `"${join(appRoot, "mcp.cmd").replace(/"/g, '\\"')}"`;
+    return `${cmd} --broker-url {{brokerUrl}} --token {{token}}`;
+  }
   const exe = `"${process.execPath.replace(/"/g, '\\"')}"`;
   return `${exe} --mcp --broker-url {{brokerUrl}} --token {{token}}`;
 }

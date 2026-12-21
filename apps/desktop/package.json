@@ -1,6 +1,6 @@
 {
   "name": "acrylvault-desktop",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "type": "module",
   "description": "acrylvault desktop app: your passwords and keys, yours alone. Bitwarden-compatible vault, optional local broker and agent MCP server in one installer.",
@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "node-forge": "^1.3.1",
-    "acrylvault": "file:vendor/acrylvault-0.1.8.tgz",
+    "acrylvault": "file:vendor/acrylvault-0.1.9.tgz",
     "acrylmicrovmts": "0.3.0"
   },
   "devDependencies": {
