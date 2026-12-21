@@ -2,11 +2,13 @@
 
 acrylvault is a small secrets vault you run yourself, with a web client, a Bitwarden-compatible server, and a local broker that lets agents use credentials without ever holding them.
 
-You can add items in our web client or in any standard Bitwarden app (browser extension, desktop app, phone app, CLI). The vault server stores only encrypted data. Your master password never leaves your browser or Bitwarden app.
+You can add items in our web client. With a server install, any standard Bitwarden app (browser extension, desktop app, phone app, CLI) opens the same vault; a desktop install accepts Bitwarden apps on this computer. The vault server stores only encrypted data. Your master password never leaves your browser or Bitwarden app.
 
-> **Prototype, no external audit yet.** Use it for test entries, or keep a backup you control. The [security model](#security-model-in-plain-words) below says what the server can and cannot see, plainly.
+> **Prototype, no external audit yet.** Use it for test entries, or keep a backup you control. The [security model](#security-model-in-plain-words) below says what the server can and cannot see, plainly. [How it works (36 s, silent)](assets/site/how-it-works.mp4).
 
 ## Set up with an AI agent
+
+[Let your AI agent set it up (30 s, silent)](assets/site/agent-film.mp4)
 
 Copy this prompt into Claude Code, DeepSeek or another agent. It installs acrylvault for you, opens the browser so you choose your master password, and connects itself after you turn on "Let AI agents use selected keys" in Settings. AI agent access is off by default: with it off, no broker port is open.
 
@@ -39,6 +41,8 @@ You need:
 - Optional: [Tailscale](https://tailscale.com/) signed in on this machine. When it is available, the installer uses a trusted Tailscale HTTPS address that also works from your phone or other devices on your tailnet.
 
 ### 1. Install
+
+[Install in 1, 2, 3 (30 s, silent)](assets/site/install-film.mp4)
 
 Run this in a terminal:
 
@@ -75,9 +79,9 @@ Your master password unlocks your vault only on your device. It is never sent to
 
 | New vault: Create your vault | Existing account: Set your master password |
 |---|---|
-| ![Create your vault, desktop light](assets/vault/create-form-light.png) | ![Set your master password, desktop light](assets/vault/claim-form-light.png) |
+| ![Create your vault, desktop light](assets/site/create-server-form-light.png) | ![Set your master password, desktop light](assets/site/claim-form-light.png) |
 
-Phone and dark versions of every screen are in the [screenshot gallery](operators/user-guide.md#screenshots-every-screen-in-both-layouts-and-themes).
+Phone and dark versions of every screen are in the [screenshot gallery](operators/user-guide.md#7-screenshots-every-screen-in-both-layouts-and-themes).
 
 After setup, later visits show **Welcome back**. Enter your email and master password, or select **Unlock vault**.
 
@@ -87,11 +91,11 @@ After setup, later visits show **Welcome back**. Enter your email and master pas
 - **Use with Bitwarden:** open **Settings**, copy the server URL under **Use with Bitwarden**, and point a Bitwarden app or the CLI at it. See [Use with Bitwarden apps](#use-with-bitwarden-apps).
 - **Connect an agent:** open **Agents** and select **Connect an agent**. Pick the scopes the agent may use, then copy its one-line MCP command. See [Connect an agent](#connect-an-agent).
 
-![Items, desktop light](assets/vault/items-desktop-light.png)
+![Items, desktop light](assets/site/items-desktop-light.png)
 
-![Agents, desktop light](assets/vault/agents-main-light.png)
+![Agents, desktop light](assets/site/agents-desktop-light.png)
 
-![Settings with Use with Bitwarden, desktop light](assets/vault/settings-bitwarden-light.png)
+![Settings with Use with Bitwarden, desktop light](assets/site/settings-bitwarden-light.png)
 
 ### Install options
 
@@ -106,13 +110,23 @@ After setup, later visits show **Welcome back**. Enter your email and master pas
 
 The default install is reachable only from this machine at `127.0.0.1`. Use the Tailscale URL when you want to reach it from a phone or another computer on your tailnet.
 
+### The desktop app
+
+The same vault also ships as a desktop app for macOS, Windows and Linux. Download the installer from [README](../README.md), open it, and choose your master password: the first run goes straight to **Create your vault** with no setup code. The app runs the vault and broker on `127.0.0.1`, lives in the menu bar or tray, and offers **Let AI agents use selected keys** off by default in Settings.
+
+Window captures: [macOS light](assets/site/desktop-macos-light.png) · [macOS dark](assets/site/desktop-macos-dark.png) · [Windows light](assets/site/desktop-windows-light.png) · [Windows dark](assets/site/desktop-windows-dark.png) · [Linux light](assets/site/desktop-linux-light.png) · [Linux dark](assets/site/desktop-linux-dark.png) · [Linux tray menu](assets/site/desktop-linux-tray.png).
+
 ## Use with Bitwarden apps
 
-Our web client and the standard Bitwarden apps open the same encrypted items. Add an item in Bitwarden and it appears here after **Refresh** (or on the next visit); edit it here and Bitwarden sees the change on its next sync.
+Our web client and the standard Bitwarden apps open the same encrypted items. With a desktop install, this works for Bitwarden apps on the same computer: its certificate covers only `127.0.0.1` and `localhost`, so a phone cannot connect to it; use a server install for phones and other devices. Add an item in Bitwarden and it appears here after **Refresh** (or on the next visit); edit it here and Bitwarden sees the change on its next sync.
 
 First copy the server URL: open **Settings** in the web client, find **Use with Bitwarden**, and select **Copy URL** next to **Server URL**. It is the same URL you opened the web client at.
 
-![Settings: Use with Bitwarden with the server URL and Copy URL button](assets/vault/settings-bitwarden-light.png)
+![Settings: Use with Bitwarden with the server URL and Copy URL button](assets/site/settings-bitwarden-light.png)
+
+| Self-hosted server URL in the Bitwarden extension | Signed in, items synced |
+|---|---|
+| ![Bitwarden extension: Self-hosted environment with the Server URL](assets/site/bitwarden-1.png) | ![Bitwarden extension: Vault with the synced items](assets/site/bitwarden-3.png) |
 
 The first step in every Bitwarden app is the same: on the sign-in screen, open **Logging in on** and choose **Self-hosted**. Then paste the server URL into **Server URL** and select **Save**.
 
@@ -204,9 +218,9 @@ A fresh install starts with no agent scopes. A scope is one allowed API rule: an
 4. Select **Create agent token**.
 5. Copy the one-line command shown in **Agent connected**. The token is shown once and is valid for 30 days; only a hash of it is stored on the server. Select **Done**.
 
-![Agents page with Connect an agent and Agent how-to](assets/vault/agents-main-light.png)
+![Agents page with Connect an agent and Agent how-to](assets/site/agents-desktop-light.png)
 
-![Connect an agent dialog: name and allowed scopes](assets/vault/connect-dialog-light.png)
+![Connect an agent dialog: name and allowed scopes](assets/site/connect-dialog-light.png)
 
 ### MCP one-liner
 
@@ -228,13 +242,13 @@ The **Agent how-to** button on the Agents page shows this line and a raw HTTP ex
 
 When an agent uses `request_access`, a pending request card appears at the top of **Agents**. Select **Approve** to add that scope to the agent right away, or **Deny** to refuse it. The decision is recorded in Activity.
 
-![Pending agent access request, desktop light](assets/vault/agents-request-desktop-light.png)
+![Pending agent access request, desktop light](assets/site/agents-desktop-light.png)
 
 ## Activity and revoking
 
 Open **Activity** to see every brokered call, refusal and access request as a readable row: which agent used which service, the time, the method and path, and the status. The green banner confirms that the signed, hash-chained log verifies. Select **Refresh** to reload it.
 
-![Activity: signed log verified and readable rows](assets/vault/activity-desktop-light.png)
+![Activity: signed log verified and readable rows](assets/site/activity-desktop-light.png)
 
 To revoke an agent:
 
@@ -251,7 +265,7 @@ Open **Settings** and find **Backup & export**.
 - **Download backup** downloads `acrylvault-backup-YYYY-MM-DD.json`. It contains your vault and broker state files: encrypted items, wrapped keys, broker keys, agent records, scopes and the signed audit log. It is still encrypted, but it also holds the broker keys, so keep it private. You need this file to restore your install, including your connected agents and audit history.
 - **Export items** downloads decrypted items as **JSON** or **CSV** for your own records. These files are plain text; keep them somewhere safe and delete them when you no longer need them.
 
-![Settings: Backup & export and Download backup](assets/vault/settings-desktop-light.png)
+![Settings: Backup & export and Download backup](assets/site/settings-desktop-light.png)
 
 ### Restore from an encrypted backup
 
@@ -312,7 +326,7 @@ On macOS the services are launchd agents named `com.acrylvault.acrylvault-restor
 
 The vault key is re-protected with the new password; your items stay intact. Bitwarden apps and the CLI log in with the new master password right away. This browser then signs out, so log in again with the new password.
 
-![Settings: Change master password](assets/vault/settings-desktop-light.png)
+![Settings: Change master password](assets/site/settings-desktop-light.png)
 
 ## Uninstall
 
@@ -406,8 +420,8 @@ acrylvault is a prototype. It has no external security audit yet. Do not put you
 
 What the vault server sees, and does not see:
 
-- **Items are encrypted on your device.** The web client and the Bitwarden apps encrypt each item with a key derived from your master password before sending it. The server stores ciphertext, item names in ciphertext, sizes and timestamps. It cannot read your usernames, passwords, notes or website addresses.
-- **Your master password is never sent.** In our web client, login uses OPAQUE (a password login that does not send the password or a password hash to the server). Bitwarden apps send a derived login hash; the server stores a further hash, never the master password.
+- **Items are encrypted on your device.** The web client and the Bitwarden apps encrypt each item with a key derived from your master password before sending it. The server stores ciphertext (item names too), sizes and timestamps, plus account records and a password verifier. It cannot read your usernames, passwords, notes or website addresses.
+- **Your master password is never sent.** In our web client, login uses OPAQUE (a password login that does not send the password or a password hash to the server). Bitwarden apps send a derived login hash; the server stores `scrypt(salt, HMAC-SHA256(pepper, masterPasswordHash))`. The random pepper and OPAQUE setup live in `secrets.json` (mode 0600), apart from the vault database, so a stolen database alone cannot test password guesses; an attacker with both the database and the server secrets can guess weak master passwords offline.
 - **The server can see metadata:** how many items and folders you have, their sizes, when they change, when you log in, and the server URL you use. That is normal for an encrypted vault and is not hidden.
 - **The server cannot stop a modified web client.** Whoever controls the server (or a network attacker who can change the served page) could serve a malicious web client that steals your master password while you type it. That is why the certificate matters and why you should run the vault on a machine you control.
 - **The broker can decrypt items while it runs.** To let an agent use a credential, the broker holds a key envelope for your vault. The broker decrypts only the item for an allowed call, in memory, for that one request. It never writes the plaintext into the vault, the audit log, or the agent's response. Anyone who controls the broker host, or can read the vault files and the broker key files together, can recover the vault items. Run the broker on a machine you trust, and keep it on loopback or your private tailnet.
@@ -420,7 +434,7 @@ For the full tiers and guarantees, read [operators/threat-model.md](operators/th
 
 ## All screenshots and operator docs
 
-Every web client screen is captured at desktop 1440 wide and phone 390 wide, in light and dark themes, under [`assets/vault/`](assets/vault). The full gallery with those tables is in [operators/user-guide.md](operators/user-guide.md#screenshots-every-screen-in-both-layouts-and-themes).
+Every web client screen is captured at desktop 1440 wide and phone 390 wide, in light and dark themes, under [`assets/site/`](assets/site). The full gallery with those tables is in [operators/user-guide.md](operators/user-guide.md#7-screenshots-every-screen-in-both-layouts-and-themes).
 
 Older operator and library docs live under [`operators/`](operators/):
 
@@ -428,5 +442,5 @@ Older operator and library docs live under [`operators/`](operators/):
 - [operators/agent-broker.md](operators/agent-broker.md): broker policy, tokens, guarantees and limits.
 - [operators/agent-broker-how-to.md](operators/agent-broker-how-to.md): raw HTTP call shape for agents.
 - The vault/broker documentation above; crypto primitives from acrylmicrovmts are documented at https://github.com/acryldev/acrylmicrovmts.
-- [operators/architecture.md](operators/architecture.md), [operators/key-hierarchy.md](operators/key-hierarchy.md), [operators/protocol.md](operators/protocol.md), [operators/threat-model.md](operators/threat-model.md), [operators/testing.md](operators/testing.md), [operators/decisions.md](operators/decisions.md), [operators/provenance.md](operators/provenance.md), [docs/README.md](docs/README.md).
+- [operators/architecture.md](operators/architecture.md), [operators/key-hierarchy.md](operators/key-hierarchy.md), [operators/protocol.md](operators/protocol.md), [operators/threat-model.md](operators/threat-model.md), [operators/testing.md](operators/testing.md), [operators/decisions.md](operators/decisions.md), [operators/provenance.md](operators/provenance.md).
 - [specs/001-user-owned-vault.md](specs/001-user-owned-vault.md) and [specs/002-broker-vault-bitwarden.md](specs/002-broker-vault-bitwarden.md): design records and proof ledgers.

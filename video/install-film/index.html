@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>acrylvault install film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+      @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: oklch(0.985 0.003 230); }
+      #root {
+        --ground: oklch(0.985 0.003 230);
+        --ink: oklch(0.18 0.016 240);
+        --muted: oklch(0.49 0.018 240);
+        --border: oklch(0.86 0.012 230);
+        --surface: oklch(0.965 0.006 230);
+        --card: oklch(0.995 0.002 230);
+        --teal: oklch(0.48 0.14 205);
+        --green: oklch(0.52 0.14 155);
+        position: absolute; inset: 0; overflow: hidden;
+        background: var(--ground); color: var(--ink);
+        font-family: "Manrope", sans-serif;
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+          linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      header { position: absolute; left: 56px; right: 56px; top: 36px; display: flex; align-items: center; justify-content: space-between; z-index: 6; }
+      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; }
+      .top-label { font: 500 11px/1 "DM Mono", monospace; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+      .eyebrow { font: 500 12px/1 "DM Mono", monospace; letter-spacing: 0.16em; color: var(--teal); text-transform: uppercase; }
+      .scene { position: absolute; inset: 0; opacity: 0; }
+      .step { display: grid; grid-template-columns: 356px 1fr; gap: 44px; padding: 112px 56px 46px; align-items: center; }
+      .copy h2 { margin: 18px 0 14px; font-size: 44px; line-height: 1.06; font-weight: 760; letter-spacing: -0.03em; }
+      .copy p { font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 330px; }
+      .copy-stack { display: grid; }
+      .copy-stack > * { grid-area: 1 / 1; }
+      .shot { position: relative; width: 100%; height: 510px; display: grid; place-items: center; }
+      .shot > .beat { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 22px; }
+      #bw-copy, #bw-shot { opacity: 0; }
+      .frame { overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 0 26px 70px oklch(0.2 0.02 240 / 0.14); }
+      .frame img { display: block; width: 100%; height: auto; }
+      .site-frame { width: 780px; }
+      .form-frame { height: 510px; }
+      .form-frame img { height: 100%; width: auto; }
+      .item-frame { height: 510px; }
+      .item-frame img { height: 100%; width: auto; }
+      .bw-frame { width: 510px; }
+      .phone-frame { height: 500px; }
+      .phone-frame img { height: 100%; width: auto; }
+      #intro, #outro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 42px; }
+      #outro { opacity: 0; }
+      .hero-icon { width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 26px 70px oklch(0.2 0.02 240 / 0.18); }
+      #intro h1, #outro h1 { margin-top: 12px; font-size: 76px; font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; }
+      #intro p, #outro p { font: 400 19px/1.5 "DM Mono", monospace; color: var(--muted); }
+      .outro-note { margin-top: 6px; font-size: 17px; font-weight: 600; color: var(--ink); }
+      .accent { color: var(--teal); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="install-film" data-start="0" data-width="1280" data-height="720" data-duration="30">
+      <div class="grid"></div>
+      <header id="top">
+        <div class="brand"><img src="assets/icon.png" alt="" /> acrylvault</div>
+        <div class="top-label">Install in 1, 2, 3</div>
+      </header>
+
+      <section id="intro" class="scene">
+        <img class="hero-icon" src="assets/icon.png" alt="" />
+        <div class="eyebrow">Your passwords and keys, yours alone</div>
+        <h1>Install in 1, 2, 3.</h1>
+        <p>download · open · choose a password · add an item · connect Bitwarden</p>
+      </section>
+
+      <section id="s1" class="scene step">
+        <div class="copy">
+          <p class="eyebrow">Step 01 · Download</p>
+          <h2>Download the app.</h2>
+          <p>One installer for macOS, Windows and Linux. No terminal, no Node, nothing else to install.</p>
+        </div>
+        <div class="shot"><div class="frame site-frame"><img src="assets/site.png" alt="" /></div></div>
+      </section>
+
+      <section id="s2" class="scene step">
+        <div class="copy">
+          <p class="eyebrow">Step 02 · Open it</p>
+          <h2>Open it. Choose your master password.</h2>
+          <p>It stays on your computer and never leaves your browser. Your items are encrypted before they leave your device; the server stores ciphertext.</p>
+        </div>
+        <div class="shot"><div class="frame form-frame"><img src="assets/create.png" alt="" /></div></div>
+      </section>
+
+      <section id="s3" class="scene step">
+        <div class="copy">
+          <p class="eyebrow">Step 03 · Add &amp; connect</p>
+          <div class="copy-stack">
+            <div class="beat" id="add-copy">
+              <h2>Add your first item.</h2>
+              <p>Logins, keys and notes, in folders you choose. Copy a secret without showing it on screen.</p>
+            </div>
+            <div class="beat" id="bw-copy">
+              <h2>Connect your Bitwarden app.</h2>
+              <p>On a server install, point any Bitwarden app, including your phone, at your vault. It opens the same encrypted items.</p>
+            </div>
+          </div>
+        </div>
+        <div class="shot">
+          <div class="beat" id="add-shot"><div class="frame item-frame"><img src="assets/item.png" alt="" /></div></div>
+          <div class="beat" id="bw-shot">
+            <div class="frame bw-frame"><img src="assets/bw-card.png" alt="" /></div>
+            <div class="frame phone-frame"><img src="assets/bitwarden.png" alt="" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="outro" class="scene">
+        <img class="hero-icon" src="assets/icon.png" alt="" />
+        <h1>Your secrets,<br />yours alone.</h1>
+        <p>Download at <span class="accent">acryl.dev/acrylvault</span></p>
+        <div class="outro-note">AI agents are optional and off by default.</div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const showScene = (id, t, dur = 0.45) => {
+        tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: dur, ease: "power3.out", immediateRender: false }, t);
+      };
+      const hideScene = (id, t, dur = 0.32) => {
+        tl.to(id, { opacity: 0, y: -16, duration: dur, ease: "power2.in" }, t);
+      };
+      tl.fromTo("#intro", { opacity: 1, y: 0 }, { y: -16, duration: 3.0, ease: "none" }, 0);
+      tl.to("#intro", { opacity: 0, y: -16, duration: 0.35, ease: "power2.in" }, 2.9);
+
+      showScene("#s1", 3.25);
+      tl.fromTo("#s1 .site-frame", { scale: 1.0 }, { scale: 1.06, duration: 4.4, ease: "none", transformOrigin: "42% 70%" }, 3.25);
+      hideScene("#s1", 7.65);
+
+      showScene("#s2", 8.05);
+      tl.fromTo("#s2 .form-frame", { scale: 1.0 }, { scale: 1.04, duration: 5.3, ease: "none", transformOrigin: "50% 45%" }, 8.05);
+      hideScene("#s2", 13.55);
+
+      showScene("#s3", 13.95);
+      tl.fromTo("#s3 .item-frame", { scale: 1.0 }, { scale: 1.04, duration: 4.0, ease: "none", transformOrigin: "50% 45%" }, 13.95);
+      tl.to(["#add-copy", "#add-shot"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 18.0);
+      tl.to(["#bw-copy", "#bw-shot"], { opacity: 1, duration: 0.35, ease: "power2.out" }, 18.25);
+      tl.fromTo("#s3 .bw-frame", { y: 14 }, { y: 0, duration: 4.8, ease: "sine.inOut" }, 18.4);
+      tl.fromTo("#s3 .phone-frame", { y: -12 }, { y: 8, duration: 4.8, ease: "sine.inOut" }, 18.4);
+      hideScene("#s3", 24.75);
+
+      showScene("#outro", 25.15, 0.55);
+      tl.to("#outro .hero-icon", { y: -6, duration: 4.5, ease: "sine.inOut" }, 25.15);
+      window.__timelines["install-film"] = tl;
+    </script>
+  </body>
+</html>
