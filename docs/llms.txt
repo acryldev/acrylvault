@@ -19,6 +19,12 @@ Main documentation:
 https://acryl.dev/acrylvault
 https://github.com/acryldev/acrylvault
 
+Agent docs:
+https://acryl.dev/acrylvault/docs/agent
+
+Human docs:
+https://acryl.dev/acrylvault/docs
+
 Agent broker how-to:
 https://github.com/acryldev/acrylvault/blob/main/docs/agent-broker-how-to.md
 
