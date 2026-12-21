@@ -7,6 +7,31 @@ function csvCell(value: string): string {
   return `"${value.replace(/"/g, '""')}"`;
 }
 
+let trustStatus: DesktopTrustStatus | undefined;
+
+function paintTrustCard(): void {
+  const card = document.getElementById("desktop-trust-card");
+  if (!card) return;
+  const title = card.querySelector<HTMLElement>("#trust-title");
+  const body = card.querySelector<HTMLElement>("#trust-body");
+  const button = card.querySelector<HTMLButtonElement>("#retry-trust");
+  if (trustStatus?.state === "failed") {
+    card.hidden = false;
+    if (title) title.textContent = "Local certificate is not trusted yet";
+    if (body) body.textContent = trustStatus.detail;
+    if (button) button.hidden = false;
+  } else {
+    card.hidden = true;
+  }
+}
+
+if (typeof window !== "undefined" && typeof window.acrylDesktop?.onTrustStatus === "function") {
+  window.acrylDesktop.onTrustStatus((status) => {
+    trustStatus = status;
+    paintTrustCard();
+  });
+}
+
 function illustratedSteps(): string {
   return `<ol class="bitwarden-steps">
     <li>
@@ -63,6 +88,16 @@ export function renderSettings(container: HTMLElement, app: App): void {
     </header>
 
     <div class="settings-grid">
+      ${desktopSwitch ? `<section class="card settings-card wide desktop-trust-card" id="desktop-trust-card" hidden>
+        <div class="card-head">
+          <div class="card-icon gold">${icon("alert")}</div>
+          <div><h2 id="trust-title">Local certificate is not trusted yet</h2><p id="trust-body"></p></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" id="retry-trust">Retry</button>
+        </div>
+      </section>` : ""}
+
       <section class="card settings-card">
         <div class="card-head">
           <div class="card-icon">${icon("lock")}</div>
@@ -135,6 +170,36 @@ export function renderSettings(container: HTMLElement, app: App): void {
   </div>`;
 
   const page = container.querySelector<HTMLElement>(".page")!;
+  paintTrustCard();
+  if (desktopSwitch && typeof window.acrylDesktop?.getTrustStatus === "function") {
+    void window.acrylDesktop
+      .getTrustStatus()
+      .then((status) => {
+        trustStatus = status;
+        paintTrustCard();
+      })
+      .catch(() => undefined);
+  }
+  const trustButton = page.querySelector<HTMLButtonElement>("#retry-trust");
+  trustButton?.addEventListener("click", async () => {
+    if (typeof window.acrylDesktop?.retryTrust !== "function") return;
+    trustButton.disabled = true;
+    trustButton.textContent = "Trying…";
+    try {
+      const status = await window.acrylDesktop.retryTrust();
+      trustStatus = status;
+      paintTrustCard();
+      toast(
+        status.state === "trusted" ? "Local certificate trusted" : "Still not trusted. Check the message and try again.",
+        status.state === "trusted" ? "ok" : "error",
+      );
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "Could not retry certificate trust.", "error");
+    } finally {
+      trustButton.disabled = false;
+      trustButton.textContent = "Retry";
+    }
+  });
 
   const agentToggle = page.querySelector<HTMLInputElement>("#agent-access-toggle");
   agentToggle?.addEventListener("change", async () => {

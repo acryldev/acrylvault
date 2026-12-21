@@ -16,6 +16,7 @@ import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeImage, Noti
 
 import { LocalServices, logsDir, readAppConfig, tlsDir, writeAppConfig, type RunningServices } from "./services.ts";
 import { trustLocalCa } from "./local-tls.ts";
+import { TrustController, type TrustState } from "./trust-view.ts";
 import { createStartupLog, captureConsole } from "./startup.ts";
 import { downloadInstaller, isNewer, latestRelease, startInstall, type ReleaseSource } from "./updater.ts";
 import { windowOptions } from "./window.ts";
@@ -160,6 +161,13 @@ async function main(): Promise<void> {
   }
 
   ipcMain.handle("desktop:set-agent-access", (_event, enabled: unknown) => setAgentAccess(enabled === true));
+
+  let trust: TrustController | undefined;
+  ipcMain.handle("desktop:get-trust-status", (): TrustState => trust?.state ?? { state: "checking" });
+  ipcMain.handle("desktop:retry-trust", async (): Promise<TrustState> => {
+    if (trust === undefined) return { state: "checking" };
+    return trust.retry();
+  });
 
   const trayIconPath = (): string => {
     const file = join(appRoot, "assets", "tray.png");
@@ -441,9 +449,15 @@ async function main(): Promise<void> {
   mainWindow = createWindow();
   createTray();
 
-  void trustLocalCa(tlsDir(dataRoot), running.tls)
-    .then((result) => startup.line(`desktop: local CA trust: ${result.trusted ? result.detail : `not trusted (${result.detail})`}`))
-    .catch((error: unknown) => startup.line(`desktop: local CA trust failed: ${error instanceof Error ? error.message : String(error)}`));
+  trust = new TrustController(
+    () => trustLocalCa(tlsDir(dataRoot), running!.tls),
+    (state) => {
+      if (mainWindow !== undefined && !mainWindow.isDestroyed()) mainWindow.webContents.send("desktop:trust-status", state);
+      if (state.state === "trusted") startup.line(`desktop: local CA trust: ${state.detail}`);
+      else if (state.state === "failed") startup.line(`desktop: local CA trust: not trusted (${state.detail})`);
+    },
+  );
+  void trust.start();
 
   if (releaseSource !== undefined) {
     setTimeout(() => void checkForUpdates(false), 15_000).unref();
