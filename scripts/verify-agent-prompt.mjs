@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const canonical = readFileSync(join(root, "docs/agent-setup-prompt.md"), "utf8").trim();
+const canonical = readFileSync(join(root, "docs/agent-setup-prompt.md"), "utf8").replace(/\r\n/g, "\n").trim();
 const files = [
   "README.md",
   "docs/README.md",
