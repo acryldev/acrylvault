@@ -416,6 +416,6 @@ Live: **<https://acryl.dev/acrylvault>** · Explainer:
 
 ## Next
 
-- [docs/architecture.md](architecture.md) — the module map and why the boundaries are there
-- [docs/protocol.md](protocol.md) — byte layouts, AAD, clocks, error registry
-- [docs/threat-model.md](threat-model.md) — what the claims mean before you print them
+- [docs/architecture.md](architecture.md) - the module map and why the boundaries are there
+- [docs/protocol.md](protocol.md) - byte layouts, AAD, clocks, error registry
+- [docs/threat-model.md](threat-model.md) - what the claims mean before you print them

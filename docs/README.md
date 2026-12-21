@@ -110,6 +110,12 @@ After setup, later visits show **Welcome back**. Enter your email and master pas
 
 The default install is reachable only from this machine at `127.0.0.1`. Use the Tailscale URL when you want to reach it from a phone or another computer on your tailnet.
 
+### The desktop app
+
+The same vault also ships as a desktop app for macOS, Windows and Linux. Download the installer from [README](../README.md), open it, and choose your master password: the first run goes straight to **Create your vault** with no setup code. The app runs the vault and broker on `127.0.0.1`, lives in the menu bar or tray, and offers **Let AI agents use selected keys** off by default in Settings.
+
+Window captures: [macOS light](assets/site/desktop-macos-light.png) · [macOS dark](assets/site/desktop-macos-dark.png) · [Windows light](assets/site/desktop-windows-light.png) · [Windows dark](assets/site/desktop-windows-dark.png) · [Linux light](assets/site/desktop-linux-light.png) · [Linux dark](assets/site/desktop-linux-dark.png) · [Linux tray menu](assets/site/desktop-linux-tray.png).
+
 ## Use with Bitwarden apps
 
 Our web client and the standard Bitwarden apps open the same encrypted items. Add an item in Bitwarden and it appears here after **Refresh** (or on the next visit); edit it here and Bitwarden sees the change on its next sync.
