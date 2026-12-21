@@ -414,8 +414,10 @@ describe("file store and serveVault", () => {
       const vault = readFileSync(join(dir, "vault.json"), "utf8");
       expect(vault).not.toContain(account.masterPasswordHash);
       expect(vault).not.toContain(login.json!.refresh_token);
-      expect(statSync(join(dir, "secrets.json")).mode & 0o077).toBe(0);
-      expect(statSync(join(dir, "vault.json")).mode & 0o077).toBe(0);
+      if (process.platform !== "win32") {
+        expect(statSync(join(dir, "secrets.json")).mode & 0o077).toBe(0);
+        expect(statSync(join(dir, "vault.json")).mode & 0o077).toBe(0);
+      }
       expect((await loadServerSecrets(dir)).pepper.length).toBe(32);
       expect(new FileVaultStore(dir).getUserByEmail("carol@example.com")).toBeTruthy();
     } finally {

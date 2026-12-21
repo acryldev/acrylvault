@@ -354,7 +354,7 @@ describe("owner admin API", () => {
     expect(created.json.oneLine).toContain("ACRYL_AGENT_TOKEN='");
     expect(created.json.oneLine).toContain("npx acrylvault mcp");
     const agentsFile = join(w.brokerDir, "agents.json");
-    expect(statSync(agentsFile).mode & 0o777).toBe(0o600);
+    if (process.platform !== "win32") expect(statSync(agentsFile).mode & 0o777).toBe(0o600);
     const stored = readFileSync(agentsFile, "utf8");
     expect(stored).not.toContain(created.json.token);
     expect(stored).toContain("all0e/topbar-timing");
