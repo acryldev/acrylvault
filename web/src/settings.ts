@@ -88,6 +88,16 @@ export function renderSettings(container: HTMLElement, app: App): void {
     </header>
 
     <div class="settings-grid">
+      ${desktopSwitch ? `<section class="card settings-card wide desktop-trust-card" id="desktop-trust-card" hidden>
+        <div class="card-head">
+          <div class="card-icon gold">${icon("alert")}</div>
+          <div><h2 id="trust-title">Local certificate is not trusted yet</h2><p id="trust-body"></p></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" id="retry-trust">Retry</button>
+        </div>
+      </section>` : ""}
+
       <section class="card settings-card">
         <div class="card-head">
           <div class="card-icon">${icon("lock")}</div>
@@ -127,16 +137,6 @@ export function renderSettings(container: HTMLElement, app: App): void {
         <div class="ai-switch-row">
           <input type="checkbox" id="agent-access-toggle" ${agentAccess ? "checked" : ""}>
           <label for="agent-access-toggle"><strong>Let AI agents use selected keys</strong><span>${agentAccess ? "On: the local broker is open on 127.0.0.1 and connected agents can use their selected scopes." : "Off: no broker port is open and agents cannot connect. Your vault works the same as a plain password and key vault."}</span></label>
-        </div>
-      </section>` : ""}
-
-      ${desktopSwitch ? `<section class="card settings-card wide desktop-trust-card" id="desktop-trust-card" hidden>
-        <div class="card-head">
-          <div class="card-icon gold">${icon("alert")}</div>
-          <div><h2 id="trust-title">Local certificate is not trusted yet</h2><p id="trust-body"></p></div>
-        </div>
-        <div class="card-actions">
-          <button type="button" class="btn btn-primary" id="retry-trust">Retry</button>
         </div>
       </section>` : ""}
 
