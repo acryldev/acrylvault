@@ -38,10 +38,11 @@
     }
   },
   "bin": {
-    "acrylvault": "./dist/cli.js"
+    "acrylvault": "./bin/acrylvault.js"
   },
   "files": [
     "dist",
+    "bin",
     "README.md",
     "LICENSE",
     "NOTICE.md"
