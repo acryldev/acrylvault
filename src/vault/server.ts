@@ -461,7 +461,13 @@ export function createVaultServer(options: VaultServerOptions): Server {
   // The newer shape: the KDF settings in a sub-object, and the salt the client must use.
   route("POST", "/identity/accounts/prelogin/password", ({ body }) => {
     const { email, kdf } = preloginKdf(body);
+    // Older clients (including Bitwarden CLI 2026.6) read the flat fields from
+    // this endpoint; newer clients read kdfSettings. Return both.
     return {
+      kdf: kdf.kdf,
+      kdfIterations: kdf.kdfIterations,
+      kdfMemory: kdf.kdfMemory,
+      kdfParallelism: kdf.kdfParallelism,
       kdfSettings: {
         kdfType: kdf.kdf,
         iterations: kdf.kdfIterations,

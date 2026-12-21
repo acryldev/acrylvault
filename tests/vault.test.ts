@@ -119,6 +119,8 @@ describe("vault server", () => {
     const modern = await call(base, "POST", "/identity/accounts/prelogin/password", { email: " Nobody@Example.com" });
     expect(modern.json).toMatchObject({
       kdfSettings: { kdfType: 1, iterations: 3, memory: 64, parallelism: 4 },
+      kdf: 1,
+      kdfIterations: 3,
       salt: "nobody@example.com",
     });
   });

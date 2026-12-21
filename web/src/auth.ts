@@ -90,21 +90,23 @@ export function renderAuth(container: HTMLElement, app: App): void {
   const heading =
     mode === "create" ? "Create your vault" : mode === "claim" ? "Set your master password" : "Welcome back";
   const eyebrow = mode === "create" ? "First run" : mode === "claim" ? "One-time setup" : "acrylvault";
+  const needsCode = mode === "claim" || (mode === "create" && (app.setup?.requiresSetupCode ?? true));
   const intro =
     mode === "create"
-      ? "Enter the setup code printed by the installer and choose a master password. It never leaves this browser."
+      ? (app.setup?.requiresSetupCode ?? true)
+        ? "Enter the setup code printed by the installer and choose a master password. It never leaves this browser."
+        : "Choose your email and a master password. They never leave this browser."
       : mode === "claim"
         ? `Choose a new master password for <strong>${esc(app.setup?.email ?? "your account")}</strong>. Your existing items stay exactly where they are.`
         : "Unlock your vault. Everything is decrypted in this browser.";
 
-  const codeField =
-    mode === "create" || mode === "claim"
-      ? `<label class="field">
+  const codeField = needsCode
+    ? `<label class="field">
           <span>One-time setup code</span>
           <input class="mono-input" name="setupCode" autocomplete="one-time-code" spellcheck="false" autocapitalize="characters"
             placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required value="">
         </label>`
-      : "";
+    : "";
   const emailField =
     mode === "create"
       ? `<label class="field">

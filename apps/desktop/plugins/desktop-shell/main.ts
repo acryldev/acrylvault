@@ -24,16 +24,38 @@ const APP_NAME = "acrylvault";
 const packagedRoot = app.isPackaged ? app.getAppPath() : resolve(import.meta.dirname, "..", "..");
 const appRoot = packagedRoot;
 
-if (process.argv.includes("--smoke")) {
+if (process.argv.includes("--mcp")) {
+  void runMcp();
+} else if (process.argv.includes("--smoke")) {
   void smoke();
 } else {
   void main();
 }
 
+function argValue(name: string): string | undefined {
+  const index = process.argv.indexOf(name);
+  return index >= 0 && index + 1 < process.argv.length ? process.argv[index + 1] : undefined;
+}
+
+async function runMcp(): Promise<void> {
+  const { runMcpServer } = await import("acrylvault/mcp");
+  let version = "0.1.0";
+  try {
+    version = String((JSON.parse(readFileSync(join(appRoot, "package.json"), "utf8")) as { version?: string }).version ?? version);
+  } catch {
+    // keep fallback
+  }
+  await runMcpServer({
+    brokerUrl: argValue("--broker-url") ?? process.env.ACRYL_BROKER_URL ?? "http://127.0.0.1:14322",
+    token: argValue("--token") ?? process.env.ACRYL_AGENT_TOKEN ?? "",
+    version,
+  });
+  app.exit(0);
+}
+
 function mcpCommandTemplate(): string {
   const exe = `"${process.execPath.replace(/"/g, '\\"')}"`;
-  const script = `"${join(appRoot, "mcp.mjs").replace(/"/g, '\\"')}"`;
-  return `${exe} ${script} --broker-url {{brokerUrl}} --token {{token}}`;
+  return `${exe} --mcp --broker-url {{brokerUrl}} --token {{token}}`;
 }
 
 async function smoke(): Promise<void> {
