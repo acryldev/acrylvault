@@ -133,19 +133,25 @@ export async function trustLocalCa(tlsDir: string, tls: LocalTls, platform: Node
     );
     result = run.status === 0
       ? { trusted: true, detail: "added to the login keychain" }
-      : { trusted: false, detail: run.detail || "the keychain refused the certificate" };
+      : {
+          trusted: false,
+          detail: "The macOS keychain did not accept the local certificate. Choose Retry to try again; if macOS asks for your password, allow it.",
+        };
   } else if (platform === "win32") {
     const run = await runQuiet("certutil", ["-user", "-addstore", "Root", tls.caFile], 60_000);
     result = run.status === 0
       ? { trusted: true, detail: "added to the current-user root store" }
-      : { trusted: false, detail: run.detail || "certutil could not add the certificate" };
+      : {
+          trusted: false,
+          detail: `Windows did not accept the local certificate into your user trust store. Choose Retry to try again, or trust ${tls.caFile} in Windows Certificate Manager.`,
+        };
   } else {
     const nssdb = join(homedir(), ".pki", "nssdb");
     const probe = await runQuiet("certutil", ["-H"], 10_000);
     if (probe.status !== 0) {
       result = {
         trusted: false,
-        detail: `Bitwarden needs this computer's local certificate trusted. Install the libnss3-tools package (or run: NODE_EXTRA_CA_CERTS=${tls.caFile}) to use Bitwarden with this vault.`,
+        detail: `Bitwarden needs this computer's local certificate trusted. Install the libnss3-tools package, then choose Retry (or run with NODE_EXTRA_CA_CERTS=${tls.caFile}).`,
       };
     } else {
       if (!existsSync(nssdb)) {
@@ -159,7 +165,10 @@ export async function trustLocalCa(tlsDir: string, tls: LocalTls, platform: Node
       );
       result = run.status === 0
         ? { trusted: true, detail: "added to the user NSS database" }
-        : { trusted: false, detail: run.detail || "certutil could not add the certificate" };
+        : {
+            trusted: false,
+            detail: `Bitwarden needs this computer's local certificate trusted. Choose Retry to try again, or run with NODE_EXTRA_CA_CERTS=${tls.caFile}.`,
+          };
     }
   }
   if (result.trusted) {
