@@ -14,7 +14,11 @@ import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createWriteStream, mkdirSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { bundleOf } from './brand.ts'
+/** The .app bundle around Electron's executable (`.../Electron.app/Contents/MacOS/Electron`), or undefined for a path of another shape. */
+const bundleOf = (binary: string): string | undefined => {
+  const bundle = dirname(dirname(dirname(binary)))
+  return bundle.endsWith('.app') ? bundle : undefined
+}
 
 /** Where a product's releases are: product.json `releases`, written by the packer from the Blend's GitHub remote. */
 export interface ReleaseSource {

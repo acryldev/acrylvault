@@ -35,7 +35,7 @@ jobs:
           node-version: 24
       # A Debian package is built with fakeroot and dpkg; the hosted image has dpkg, not always fakeroot.
       - if: matrix.platform == 'linux'
-        run: sudo apt-get update && sudo apt-get install -y fakeroot
+        run: sudo apt-get update && sudo apt-get install -y fakeroot xvfb
       - name: Verify the package
         shell: bash
         run: npm ci --no-audit --no-fund && npm run check
@@ -48,6 +48,26 @@ jobs:
       - name: Pack
         shell: bash
         run: npx --yes "$ACRYLBLENDS" pack --from apps/desktop --product "$PRODUCT" --arch ${{ matrix.arch }} --out out
+      - name: Smoke-test the packed app
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "mac" ]; then
+            MOUNT=$(mktemp -d)
+            hdiutil attach -nobrowse -readonly -mountpoint "$MOUNT" out/acrylvault-mac-${{ matrix.arch }}.dmg >/dev/null
+            DEST=$(mktemp -d)
+            ditto "$MOUNT/acrylvault.app" "$DEST/acrylvault.app"
+            hdiutil detach "$MOUNT" -quiet
+            "$DEST/acrylvault.app/Contents/MacOS/acrylvault" --smoke
+          elif [ "${{ matrix.platform }}" = "win" ]; then
+            MSYS_NO_PATHCONV=1 out/acrylvault-win-x64.exe /S
+            sleep 15
+            EXE="$LOCALAPPDATA/Programs/acrylvault/acrylvault.exe"
+            if [ ! -f "$EXE" ]; then EXE=$(find "$LOCALAPPDATA/Programs" -name acrylvault.exe -print -quit); fi
+            "$EXE" --smoke
+          else
+            mkdir -p smoke && tar -xzf out/acrylvault-linux-x64.tar.gz -C smoke
+            xvfb-run -a smoke/acrylvault/acrylvault --smoke
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ matrix.platform }}-${{ matrix.arch }}
@@ -60,7 +80,26 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish the npm package from the same commit
+        run: |
+          npm install -g npm@latest
+          npm --version
+          node -e "const {execFileSync}=require('node:child_process'); const v=execFileSync('npm',['--version'],{encoding:'utf8'}).trim().split('.').map(Number); if (v[0] < 11 || (v[0] === 11 && v[1] < 5) || (v[0] === 11 && v[1] === 5 && v[2] < 1)) { console.error('npm 11.5.1 or newer is needed for trusted publishing'); process.exit(1); }"
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "root package.json version $VERSION does not match tag $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          npm ci --no-audit --no-fund
+          npm run check
+          npm publish --provenance --access public
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: out

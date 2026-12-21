@@ -24,7 +24,44 @@ const APP_NAME = "acrylvault";
 const packagedRoot = app.isPackaged ? app.getAppPath() : resolve(import.meta.dirname, "..", "..");
 const appRoot = packagedRoot;
 
-void main();
+if (process.argv.includes("--smoke")) {
+  void smoke();
+} else {
+  void main();
+}
+
+function mcpCommandTemplate(): string {
+  const exe = `"${process.execPath.replace(/"/g, '\\"')}"`;
+  const script = `"${join(appRoot, "mcp.mjs").replace(/"/g, '\\"')}"`;
+  return `${exe} ${script} --broker-url {{brokerUrl}} --token {{token}}`;
+}
+
+async function smoke(): Promise<void> {
+  const startup = createStartupLog();
+  captureConsole(console, startup);
+  await app.whenReady();
+  const dataRoot = join(app.getPath("appData"), APP_NAME);
+  mkdirSync(dataRoot, { recursive: true, mode: 0o700 });
+  app.setPath("userData", join(dataRoot, "electron"));
+  app.setName(APP_NAME);
+  startup.attach(logsDir(dataRoot));
+  const services = new LocalServices({
+    dataRoot,
+    mcpCommand: mcpCommandTemplate(),
+    microvmRootfs: join(appRoot, "vendor", "microvm", "rootfs"),
+    log: (line) => startup.line(line),
+  });
+  try {
+    const started = await services.start();
+    console.log(`SMOKE_OK vault=${started.vaultUrl} isolation=${started.isolation.mode} agentAccess=${String(started.agentAccess)}`);
+    await services.stop({ shutdownRuntime: true });
+    app.exit(0);
+  } catch (error) {
+    console.error(`SMOKE_FAIL ${error instanceof Error ? error.message : String(error)}`);
+    await services.stop({ shutdownRuntime: true }).catch(() => undefined);
+    app.exit(1);
+  }
+}
 
 async function main(): Promise<void> {
   const startup = createStartupLog();
@@ -59,16 +96,12 @@ async function main(): Promise<void> {
 
   const services = new LocalServices({
     dataRoot,
-    mcpCommand: buildMcpCommandTemplate(),
+    mcpCommand: mcpCommandTemplate(),
     microvmRootfs: join(appRoot, "vendor", "microvm", "rootfs"),
     log: (line) => startup.line(line),
   });
 
-  function buildMcpCommandTemplate(): string {
-    const exe = `"${process.execPath.replace(/"/g, '\\"')}"`;
-    const script = `"${join(appRoot, "mcp.mjs").replace(/"/g, '\\"')}"`;
-    return `${exe} ${script} --broker-url {{brokerUrl}} --token {{token}}`;
-  }
+
 
   let toggling: Promise<{ agentAccess: boolean; isolation: { mode: "microvm" | "process"; reason?: string } }> = Promise.resolve({
     agentAccess: false,
